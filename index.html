@@ -1,0 +1,633 @@
+<!DOCTYPE html>\n<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24151b">
+<title>Nuestra Navidad · 24 pequeños regalos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --night:#260b10;--wine:#8f1428;--wine2:#bd2338;--cream:#fff1ed;
+ --paper:#fffaf3;--gold:#d7b77b;--gold2:#f0d9a8;--muted:#c9b8b2;
+ --green:#334c40;--shadow:0 22px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#8e2636 0%,#4b101c 42%,#21070d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background-image:radial-gradient(#f4dfb2 1px,transparent 1px);background-size:34px 34px}
+.wrap{width:min(1120px,92%);margin:auto;padding:36px 0 54px;position:relative}
+.topline{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--gold2);
+ text-transform:uppercase;letter-spacing:.24em;font-size:10px;font-weight:700}
+.topline:before,.topline:after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--gold))}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;padding:28px 0 22px}
+.kicker{color:var(--gold2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 13px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,76px);font-weight:500;line-height:1.02;margin:0;color:#fff7ec}
+h1 span{color:var(--gold2);font-style:italic}
+.subtitle{color:#e1d0c8;font-size:14px;line-height:1.7;max-width:520px;margin:17px auto 0}
+.date-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(215,183,123,.48);
+ border-radius:100px;padding:9px 15px;color:var(--gold2);font-size:11px;letter-spacing:.12em;margin-top:22px}
+.progress-area{max-width:520px;margin:28px auto 0}
+.progress-label{display:flex;justify-content:space-between;color:#e8d9cf;font-size:11px;margin-bottom:9px}
+.progress-track{height:5px;background:rgba(255,255,255,.13);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b78c55,#f0d9a8);border-radius:20px;transition:width .35s}
+.house-card{position:relative;max-width:880px;margin:34px auto 0;padding:30px clamp(14px,4vw,42px) 34px;
+ border:1px solid rgba(215,183,123,.42);border-radius:26px;background:linear-gradient(145deg,rgba(255,250,243,.10),rgba(255,250,243,.035));
+ box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.house-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(215,183,123,.14);border-radius:19px;pointer-events:none}
+.house-heading{text-align:center;position:relative;margin-bottom:23px}
+.house-heading .small{color:var(--gold2);font-size:10px;text-transform:uppercase;letter-spacing:.25em}
+.house-heading h2{font:500 clamp(23px,4vw,32px) 'Playfair Display',serif;margin:7px 0 5px}
+.house-heading p{color:#d5c3bb;font-size:12px;margin:0}
+.roof{width:min(600px,88%);height:54px;margin:0 auto -1px;position:relative}
+.roof:before{content:"";position:absolute;inset:0 4% 0;clip-path:polygon(50% 0,100% 100%,0 100%);
+ background:linear-gradient(135deg,#d04a55,#7d1025 70%);border:1px solid rgba(240,217,168,.7);filter:drop-shadow(0 5px 4px #160d10)}
+.roof:after{content:"✦  ✧  ✦";position:absolute;top:13px;left:0;right:0;text-align:center;color:#f3dfb8;letter-spacing:24px;font-size:13px}
+.window-grid{position:relative;max-width:700px;margin:0 auto;padding:24px 20px 22px;border:1px solid rgba(240,217,168,.65);
+ border-radius:7px 7px 16px 16px;background:linear-gradient(145deg,#a52b40,#74152b 65%,#4b101f);
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,2vw,15px);box-shadow:inset 0 0 0 7px rgba(24,13,17,.18),0 16px 28px rgba(0,0,0,.22)}
+.window{appearance:none;border:1px solid rgba(240,217,168,.75);border-radius:9px;min-width:0;aspect-ratio:1/1.06;
+ background:linear-gradient(145deg,#f5e4c5,#d6b887);color:#4d2935;cursor:pointer;position:relative;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 5px 9px rgba(0,0,0,.18);transition:transform .2s,filter .2s,box-shadow .2s}
+.window:hover:not(:disabled){transform:translateY(-4px);filter:brightness(1.08);box-shadow:0 9px 16px rgba(0,0,0,.28)}
+.window .num{font:600 clamp(20px,3.2vw,29px) 'Playfair Display',serif;line-height:1}
+.window .hint{font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.window .symbol{font-size:14px;line-height:1}
+.window.locked{background:linear-gradient(145deg,#735765,#4a3340);color:#d6c4bd;border-color:rgba(215,183,123,.28);cursor:not-allowed;box-shadow:inset 0 0 0 3px rgba(255,255,255,.035)}
+.window.locked .symbol{opacity:.8}
+
+/* Aviso pequeño y animado junto a la ventana bloqueada */
+.window.locked.notice-active{z-index:4}
+.locked-tooltip{
+ position:absolute;left:50%;bottom:calc(100% + 5px);z-index:8;
+ transform:translateX(-50%);width:max-content;max-width:148px;
+ padding:4px 7px;border:1px solid rgba(240,217,168,.85);border-radius:7px;
+ background:linear-gradient(135deg,#fff5df,#f0d9a8);color:#542638;
+ font:700 8px/1.25 Arial,sans-serif;text-align:center;
+ box-shadow:0 3px 9px rgba(0,0,0,.28);pointer-events:none;
+ animation:tinyNotice 2.15s ease both;
+}
+@keyframes tinyNotice{
+ 0%{opacity:0;transform:translate(-50%,5px) scale(.88)}
+ 12%,72%{opacity:1;transform:translate(-50%,0) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-3px) scale(.96)}
+}
+to{opacity:1;transform:none}}
+.window.opened{background:linear-gradient(145deg,#e8d4a9,#c7a56f);color:#3c2830}
+.window.opened .hint{color:#76513d}
+.base{width:min(630px,88%);height:17px;margin:0 auto;background:linear-gradient(90deg,#74152b,#d04a55,#74152b);border:1px solid rgba(240,217,168,.5);border-radius:0 0 5px 5px}
+.note{text-align:center;color:#d9c9c0;font-size:11px;line-height:1.7;margin:22px auto 0;max-width:540px}
+.note strong{color:var(--gold2);font-weight:600}
+footer{text-align:center;color:#bda9a2;font-size:10px;letter-spacing:.12em;margin-top:27px}
+footer span{color:var(--gold2)}
+/* Gift window */
+.modal{position:fixed;inset:0;background:rgba(13,8,11,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}
+.modal-card{width:min(500px,100%);max-height:88vh;overflow:auto;background:var(--paper);color:#39242c;border-radius:22px;
+ box-shadow:0 25px 90px rgba(0,0,0,.5);position:relative;padding:34px clamp(22px,6vw,42px) 30px;text-align:center;border:1px solid #dfc99f}
+.modal-card:before{content:"";position:absolute;inset:8px;border:1px solid #ead9bc;border-radius:15px;pointer-events:none}
+.close{position:absolute;right:18px;top:15px;border:0;background:transparent;color:#76515d;font-size:25px;cursor:pointer;z-index:1}
+.modal-date{font-size:10px;text-transform:uppercase;letter-spacing:.23em;color:#98734f}
+.modal-icon{font-size:34px;margin:15px 0 8px}
+.modal h3{font:600 31px 'Playfair Display',serif;margin:0 0 13px;color:#542638}
+.modal-body{font-size:14px;line-height:1.8;color:#66545a;white-space:pre-line}
+.modal-extra{margin-top:17px;font-size:12px;color:#8c6a55}
+
+.creator-tools{position:fixed;right:14px;bottom:14px;z-index:10}
+.creator-button{width:36px;height:36px;padding:0;border:1px solid rgba(255,220,220,.45);border-radius:50%;background:#74152b;color:#fff;
+ font:18px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 12px #16060a66;opacity:.62;transition:opacity .2s,transform .2s}
+.creator-button:hover,.creator-button:focus-visible{opacity:1;transform:scale(1.08)}
+.creator-editor{display:none;text-align:left;margin-top:20px;padding:16px;border:1px solid #e5c4c4;border-radius:14px;background:#fff4f2;position:relative;z-index:1}
+.creator-editor.show{display:block}
+.creator-editor label{display:block;font-size:11px;font-weight:700;color:#742033;margin:10px 0 5px}
+.creator-editor input,.creator-editor textarea{width:100%;padding:10px;border:1px solid #d8b6b8;border-radius:8px;background:white;color:#39242c;font:13px 'DM Sans',sans-serif}
+.creator-editor textarea{min-height:90px;resize:vertical}
+.creator-editor .save-edit,.creator-editor .publish-edit{display:block;width:100%;margin-top:12px;border:0;border-radius:25px;padding:12px 17px;background:#8f1428;color:white;font-weight:700;cursor:pointer}
+.creator-editor .publish-edit{background:#3f2630}
+.creator-help{margin-top:10px;font-size:11px;line-height:1.55;color:#71545a}
+.creator-status{font-size:11px;color:#8f1428;margin-top:8px}
+.media-preview img{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:12px}
+.media-preview audio{width:100%;margin-top:12px}
+.modal-action{display:inline-block;margin-top:22px;border:0;border-radius:30px;padding:12px 22px;background:#542638;color:#fff7ec;
+ font:600 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+@media(max-width:620px){.wrap{padding-top:25px}.house-card{padding:25px 10px 25px;border-radius:18px}.window-grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 12px;gap:9px}.roof{height:42px}.window .hint{font-size:7px}.subtitle{font-size:13px}.house-heading p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* PORTADA: puerta doble con decoración navideña */
+#calendarContent{display:none}
+#calendarContent.entered{display:block;animation:calendarArrive .85s ease both}
+@keyframes calendarArrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.entry-cover{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;padding:32px 18px 40px;
+ background:radial-gradient(ellipse at 50% 42%,#76182d 0%,#4b0d1d 56%,#210710 100%);color:#fff7e9}
+.cover-dots{position:absolute;inset:0;z-index:-1;opacity:.45;background-image:radial-gradient(#f4dfb0 1px,transparent 1.4px);background-size:25px 25px}
+.cover-copy{margin-bottom:23px}
+.cover-kicker{margin:0 0 12px;font:700 10px 'DM Sans',sans-serif;letter-spacing:.34em;color:#e8cb8f}
+.cover-copy h1{margin:0;font:500 clamp(34px,7vw,54px)/1.08 'Playfair Display',serif;color:#fff8ed}
+.cover-copy h1 span{color:#f0d69e;font-style:italic}
+.double-door-scene{width:min(82vw,300px);height:min(105vw,410px);max-height:410px;perspective:1200px;position:relative;filter:drop-shadow(0 18px 24px #10030a88)}
+.double-door{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;perspective:1200px}
+.door-frame{position:absolute;inset:0;border:9px solid #f5e7d0;border-radius:155px 155px 7px 7px;background:#d9bd91;box-shadow:0 0 0 2px #cba45f, inset 0 0 0 3px #fff8e5}
+.door-leaf{position:absolute;top:10px;bottom:10px;width:calc(50% - 5px);background:linear-gradient(135deg,#f05a52 0%,#c92e40 48%,#8c152d 100%);
+ border:2px solid #e6c88f;box-shadow:inset 0 0 0 5px #ffffff20;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.75,.2,1);z-index:2}
+.door-left{left:10px;border-radius:145px 0 3px 3px;transform-origin:left center;border-right:1px solid #f3d9a0}
+.door-right{right:10px;border-radius:0 145px 3px 3px;transform-origin:right center;border-left:1px solid #f3d9a0}
+.door-inset{position:absolute;inset:17px 10px 48%;border:1px solid #f2d59a99;border-radius:110px 110px 3px 3px}
+.door-lower-panel{position:absolute;left:12px;right:12px;bottom:15px;height:34%;border:1px solid #f2d59a99;border-radius:3px}
+.door-handle{position:absolute;right:12px;top:58%;width:9px;height:9px;border-radius:50%;background:#f5d18b;box-shadow:0 0 8px #ffe9b7}
+.christmas-wreath{position:absolute;z-index:4;top:7%;left:50%;width:120px;height:120px;transform:translateX(-50%);pointer-events:none}
+.wreath-ring{position:absolute;inset:7px;border:12px dotted #527d4e;border-radius:50%;filter:drop-shadow(0 2px 2px #2a0912)}
+.wreath-ring:before{content:"";position:absolute;inset:-6px;border:5px solid #75915a;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-25deg)}
+.wreath-bow{position:absolute;top:-7px;left:50%;transform:translateX(-50%);color:#e8c77e;font-size:25px;text-shadow:0 1px 5px #32101a}
+.berry{position:absolute;width:10px;height:10px;border-radius:50%;background:#b21e35;box-shadow:0 0 0 2px #e7c78b,0 2px 4px #270b12}
+.berry-one{left:18px;bottom:22px}.berry-two{left:28px;bottom:12px}.berry-three{left:10px;bottom:35px}
+.door-plaque{position:absolute;z-index:5;top:43%;left:50%;transform:translate(-50%,-50%);padding:9px 20px;background:linear-gradient(135deg,#fff5dc,#d9b66f);
+ border:1px solid #fff1c7;border-radius:5px;color:#68243a;font:italic 19px 'Playfair Display',serif;box-shadow:0 4px 12px #26081288;white-space:nowrap}
+.door-prompt{margin:22px 0 0;color:#f2d9a0;font:700 10px 'DM Sans',sans-serif;letter-spacing:.25em}
+.door-subtitle{margin:10px 0 0;color:#ecd9d5;font:italic 14px 'Playfair Display',serif}
+.entry-cover.knocked .door-prompt{animation:promptPulse .35s ease 2}
+@keyframes promptPulse{50%{color:white;text-shadow:0 0 12px #ffe5a2}}
+.entry-cover.opening .door-left{transform:rotateY(-112deg)}
+.entry-cover.opening .door-right{transform:rotateY(112deg)}
+.entry-cover.opening .christmas-wreath,.entry-cover.opening .door-plaque{opacity:0;transition:opacity .35s .25s}
+.golden-reveal{position:fixed;inset:0;z-index:20;display:none;pointer-events:none;align-items:center;justify-content:center;
+ background:radial-gradient(circle at center,#fff8d9 0%,#f4d27b 9%,#c18a32 18%,#4a1724 55%,#200711 100%)}
+.golden-reveal.show{display:flex;animation:goldenFlash 1.65s ease forwards}
+.golden-glow{width:min(55vw,300px);aspect-ratio:1;border:2px solid #fff0b5;border-radius:8px;box-shadow:0 0 30px #fff1b8,0 0 90px #e4ad49,inset 0 0 60px #f8d77b;animation:glowScale 1.5s ease-out}
+.golden-sparkles{position:absolute;color:#fff2bd;font-size:clamp(20px,5vw,42px);letter-spacing:.3em;text-shadow:0 0 18px #fff2b5;animation:sparkleExpand 1.5s ease-out}
+@keyframes goldenFlash{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes glowScale{0%{transform:scale(.05);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@keyframes sparkleExpand{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.2);opacity:1}100%{transform:scale(2.4);opacity:0}}
+/* Regalos tipo collage: tarjetas pequeñas para mensajes y grandes para experiencias/enlaces */
+.window-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;grid-auto-rows:clamp(66px,10vw,112px);gap:clamp(8px,1.5vw,14px);align-items:stretch}
+.window{aspect-ratio:auto;min-height:0;border-radius:8px;overflow:hidden}
+.window .num{font-size:clamp(17px,2.6vw,26px)}
+.window .symbol{font-size:clamp(14px,2vw,20px)}
+.window .hint{font-size:clamp(7px,1vw,10px)}
+.window.day-2,.window.day-3,.window.day-4,.window.day-6,.window.day-10,.window.day-11,.window.day-14,.window.day-15,.window.day-17,.window.day-20{grid-column:span 2;grid-row:span 2}
+.window.day-4,.window.day-6,.window.day-15{grid-column:span 2;grid-row:span 2;background:linear-gradient(145deg,#f8e7c7,#d9b56e);border-color:#f8e7b7}
+.window.day-24{grid-column:span 3;grid-row:span 3;background:linear-gradient(145deg,#fff0bd,#e9bd5c 55%,#b77b28);border:2px solid #fff0b6;
+ box-shadow:inset 0 0 0 4px #fff5d455,0 0 20px #d9a53d66,0 8px 18px #21081266}
+.window.day-24 .num{font-size:clamp(28px,5vw,48px);color:#713c17}
+.window.day-24 .symbol{font-size:clamp(24px,4vw,38px);color:#8c5a1e}
+.window.day-24 .hint{font-size:11px;color:#70451b}
+@media(max-width:620px){
+ .window-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(62px,17vw,105px);gap:9px;padding:14px 9px}
+ .window.day-24{grid-column:span 2;grid-row:span 2}
+ .window.day-2,.window.day-3,.window.day-4,.window.day-6,.window.day-10,.window.day-11,.window.day-14,.window.day-15,.window.day-17,.window.day-20{grid-column:span 2;grid-row:span 2}
+}
+
+
+/* Más detalles navideños sobre las dos hojas de la puerta */
+.door-garland{position:absolute;z-index:4;left:50%;transform:translateX(-50%);color:#f4d99b;
+ text-shadow:0 0 7px #ffe7a6,0 2px 3px #511326;pointer-events:none;white-space:nowrap}
+.garland-top{top:4%;font-size:clamp(12px,3vw,19px);letter-spacing:.42em}
+.garland-bottom{bottom:8%;font-size:23px;letter-spacing:.25em;color:#e7c77e}
+.door-lights{position:absolute;z-index:4;left:50%;top:16%;width:82%;height:16px;transform:translateX(-50%);
+ display:flex;justify-content:space-around;pointer-events:none}
+.door-lights i{width:7px;height:7px;border-radius:50%;background:#ffe6a1;box-shadow:0 0 8px 3px #f6d17b;animation:twinkle 1.7s infinite alternate}
+.door-lights i:nth-child(2n){animation-delay:.5s;background:#fff4d0}
+@keyframes twinkle{from{opacity:.45;transform:scale(.75)}to{opacity:1;transform:scale(1.25)}}
+.door-holly{position:absolute;z-index:4;top:65%;font-size:35px;color:#55794b;text-shadow:0 2px 3px #300b15;pointer-events:none}
+.holly-left{left:8px;transform:rotate(-28deg)}.holly-right{right:8px;transform:scaleX(-1) rotate(-28deg)}
+.door-holly b{position:absolute;color:#b71f39;font-size:11px;text-shadow:0 0 3px #ffd58a}
+.door-holly b:nth-of-type(1){left:19px;top:13px}.door-holly b:nth-of-type(2){left:27px;top:22px}.door-holly b:nth-of-type(3){left:12px;top:25px}
+.christmas-wreath{filter:drop-shadow(0 3px 5px #240812aa)}
+.wreath-ring{border-style:dotted;box-shadow:0 0 0 2px #c5a35d,0 0 12px #d6bb77}
+.wreath-bow:before,.wreath-bow:after{content:"";position:absolute;top:8px;width:18px;height:13px;border:3px solid #d9b46d;border-radius:90% 10% 90% 10%}
+.wreath-bow:before{right:13px;transform:rotate(28deg)}.wreath-bow:after{left:13px;transform:scaleX(-1) rotate(28deg)}
+.door-plaque{border:2px solid #f9e8b9;box-shadow:0 0 0 3px #9a6a36,0 5px 15px #26081299;text-shadow:0 1px #fff1cf}
+
+
+/* Portada limpia: solo luces palpitantes alrededor de la puerta */
+.entry-cover{min-height:100svh;padding:25px 18px 34px;gap:0;justify-content:center;
+ background:radial-gradient(ellipse at 50% 40%,#76182d 0%,#4b0d1d 56%,#210710 100%)}
+.cover-copy{max-width:570px;margin:0 auto 22px}
+.cover-kicker{margin:0 0 5px;color:#f5e7d7;font:500 clamp(18px,4vw,25px) 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:none}
+.cover-for{margin:0;color:#f4e6d7;font:400 13px 'DM Sans',sans-serif;letter-spacing:.08em}
+.cover-copy h1{margin:0 0 12px;font:500 clamp(43px,8vw,64px)/1 'Playfair Display',serif;color:#fff8ed}
+.cover-message{max-width:520px;margin:0 auto 9px;color:#f5e9df;font:400 clamp(13px,2.4vw,16px)/1.6 'DM Sans',sans-serif}
+.cover-signature{margin:0;color:#f5d9d0;font:italic 17px 'Playfair Display',serif}
+.double-door-scene{width:min(72vw,265px);height:min(94vw,355px);max-height:355px;filter:drop-shadow(0 18px 24px #10030a88)}
+.door-garland,.door-holly,.christmas-wreath{display:none!important}
+.door-lights{position:absolute;z-index:6;inset:-13px;left:50%;top:50%;width:calc(100% + 25px);height:calc(100% + 25px);
+ transform:translate(-50%,-50%);display:block;pointer-events:none}
+.door-lights i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe8a9;
+ box-shadow:0 0 5px 2px #f7d27d,0 0 13px 5px #e5b85e;animation:doorPulse 1.4s ease-in-out infinite alternate}
+.door-lights i:nth-child(1){left:12%;top:7%}.door-lights i:nth-child(2){left:29%;top:2%}
+.door-lights i:nth-child(3){left:50%;top:0%}.door-lights i:nth-child(4){right:29%;top:2%}
+.door-lights i:nth-child(5){right:12%;top:7%}.door-lights i:nth-child(6){right:2%;top:28%}
+.door-lights i:nth-child(7){right:1%;bottom:25%}.door-lights i:nth-child(8){right:20%;bottom:1%}
+.door-lights i:nth-child(9){left:20%;bottom:1%}.door-lights i:nth-child(10){left:1%;bottom:28%}
+.door-lights i:nth-child(2n){animation-delay:.45s}.door-lights i:nth-child(3n){animation-delay:.8s}
+@keyframes doorPulse{from{opacity:.38;transform:scale(.72)}to{opacity:1;transform:scale(1.22)}}
+.door-plaque{top:48%;font-size:18px;padding:8px 19px}
+.door-prompt{margin:16px 0 0;color:#f2dfc6;font:400 13px 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:none}
+.door-subtitle{display:none!important}
+.entry-cover.knocked .door-prompt{opacity:.95}
+.entry-cover.opening .door-left{transform:rotateY(-112deg)}
+.entry-cover.opening .door-right{transform:rotateY(112deg)}
+/* El día 24 es la única ventana dorada; las demás mantienen el estilo original */
+.window.day-24{background:linear-gradient(145deg,#fff0bd,#e8bd62 58%,#bd842e)!important;
+ border:2px solid #fff4d7!important;color:#70471d!important;box-shadow:inset 0 0 0 4px #fff9e955,0 0 18px #d9a53d66,0 8px 18px #21081266!important}
+.window.day-24:before{content:"";position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);
+ width:32px;height:18px;border:3px solid #fffdf5;border-radius:50% 50% 8px 8px;box-shadow:0 0 0 1px #d5b36e}
+.window.day-24:after{content:"";position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%) rotate(45deg);
+ width:18px;height:18px;border:3px solid #fffdf5;border-radius:50% 50% 3px 50%;box-shadow:0 0 0 1px #d5b36e}
+.window.day-24 .num{margin-top:19px;color:#70471d}
+.window.day-24 .symbol{display:none}
+.window.day-24 .hint{display:inline-block;padding:4px 8px;background:#fffdf5;border:1px solid #d8bd83;border-radius:3px;
+ color:#754c27;font-size:8px;letter-spacing:.04em;text-transform:none}
+.window.locked{background:linear-gradient(145deg,#735765,#4a3340);color:#f6e8dc;border-color:rgba(215,183,123,.28)}
+.window.locked .symbol{display:none}
+.window.locked .hint{display:inline-block;max-width:90%;padding:4px 6px;background:#fffdf7;border:1px solid #eadcc7;border-radius:3px;
+ color:#553340;font-size:7px;line-height:1.25;letter-spacing:0;text-transform:none;font-weight:500}
+
+
+/* Ajustes finales solicitados para la portada y el interior */
+.cover-copy{max-width:680px;margin:0 auto 22px}
+.cover-kicker{font-size:clamp(14px,2.5vw,18px);font-weight:400;letter-spacing:.02em;margin-bottom:12px}
+.cover-copy h1{font-family:'DM Sans',sans-serif;font-size:clamp(27px,5.8vw,43px);font-weight:500;letter-spacing:.005em;line-height:1.15;margin:0}
+.inner-intro{text-align:center;margin:0 auto 28px;max-width:760px}
+.inner-intro .inner-for{margin:0;color:#f5e7d7;font:400 15px 'DM Sans',sans-serif;letter-spacing:.08em}
+.inner-intro .inner-name{margin:0 0 14px;color:#fff8ed;font:500 clamp(43px,8vw,64px)/1.05 'Playfair Display',serif}
+.inner-intro .inner-message{max-width:650px;margin:0 auto 12px;color:#fff0e6;font:400 clamp(14px,2.3vw,17px)/1.65 'DM Sans',sans-serif}
+.inner-intro .inner-signature{margin:0 0 20px;color:#e6c27d;font:italic 18px 'Playfair Display',serif}
+.inner-intro .date-pill{margin:0 auto}
+.topline{display:none!important}
+.house-card .roof{margin-top:0}
+/* Solo el día 24 destaca en dorado; el resto conserva tonos morados y muestra únicamente el número. */
+.window:not(.day-24){background:linear-gradient(145deg,#72516f,#4b3458)!important;border-color:#9b7b9b!important;color:#fff4f4!important}
+.window:not(.day-24) .symbol,.window:not(.day-24) .hint{display:none!important}
+.window.locked:not(.day-24){background:linear-gradient(145deg,#72516f,#4b3458)!important;color:#fff4f4!important;cursor:pointer;opacity:1}
+.window.day-24{position:relative;background:linear-gradient(145deg,#fff0bd,#e8bd62 58%,#bd842e)!important;
+ border:2px solid #fff4d7!important;color:#70471d!important;box-shadow:inset 0 0 0 4px #fff9e955,0 0 24px 7px #e9bd5c88,0 0 38px 10px #d9a53d55,0 8px 18px #21081266!important;
+ animation:day24Shine 2.2s ease-in-out infinite alternate}
+.window.day-24:before{content:none!important;display:none!important}
+.window.day-24:after{content:"";position:absolute;inset:5px;border:1.5px solid #fffdf5;border-radius:inherit;pointer-events:none;box-shadow:0 0 9px #fff8df;animation:day24Frame 2.2s ease-in-out infinite alternate}
+.window.day-24 .num{margin-top:0;color:#70471d;font-size:clamp(30px,5vw,48px)}
+.window.day-24 .symbol{display:none!important}
+.window.day-24 .hint{display:inline-block!important;position:relative;z-index:3;padding:4px 9px;background:#fffdf5;border:1px solid #fff;border-radius:3px;
+ color:#754c27;font-size:9px;letter-spacing:.02em;text-transform:none}
+.window.day-24.locked .hint{display:inline-block!important}
+.window.locked .hint{display:none!important}
+@keyframes day24Shine{from{filter:brightness(1);box-shadow:inset 0 0 0 4px #fff9e955,0 0 18px 4px #e9bd5c66,0 0 28px 7px #d9a53d33}to{filter:brightness(1.13);box-shadow:inset 0 0 0 4px #fff9e988,0 0 28px 9px #f5d987bb,0 0 44px 12px #d9a53d77}}
+@keyframes day24Frame{from{opacity:.65}to{opacity:1;box-shadow:0 0 13px #fff8df}}
+
+</style>
+</head>
+<body>
+
+<section id="entryCover" class="entry-cover">
+  <div class="cover-dots" aria-hidden="true"></div>
+  <div class="cover-copy">
+    <p class="cover-kicker">Diciembre peludón ha llegado</p>
+    <h1>Andrea te espera dentro</h1>
+  </div>
+  <div class="double-door-scene">
+    <button id="entryDoor" class="double-door" type="button" aria-label="Llamar a la puerta">
+      <span class="door-frame"></span>
+      <span class="door-leaf door-left">
+        <span class="door-inset"></span>
+        <span class="door-lower-panel"></span>
+        <span class="door-handle"></span>
+      </span>
+      <span class="door-leaf door-right">
+        <span class="door-inset"></span>
+        <span class="door-lower-panel"></span>
+      </span>
+      <span class="door-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="door-plaque">Emilio</span>
+    </button>
+  </div>
+  <p class="door-prompt">llama a la puerta</p>
+  <div class="golden-reveal" id="goldenReveal" aria-hidden="true">
+    <div class="golden-glow"></div><div class="golden-sparkles">✦　✧　✦　✧　✦</div>
+  </div>
+</section>
+
+
+
+<audio id="doorSound" preload="auto" hidden src="assets/media_1.mp3"></audio>
+<audio id="calendarMusic" preload="auto" loop hidden src="assets/media_2.mp3"></audio>
+
+<div class="wrap" id="calendarContent">
+  <header class="inner-intro">
+    <p class="inner-for">para</p>
+    <h1 class="inner-name">Emilio</h1>
+    <p class="inner-message">Este diciembre peludon, cada mañana te esperará una sorpresa, 24 dias en los que te muestro un poquito de mi amor por ti.</p>
+    <p class="inner-signature">Con cariño, Andrea</p>
+    <div class="date-pill">✧  01 — 24 DICIEMBRE 2026  ✧</div>
+    <div class="creator-tools"><button class="creator-button" id="creatorButton" type="button" aria-label="Acceso privado" title="Acceso privado">🌲</button></div>
+    <div class="progress-area">
+      <div class="progress-label"><span>Tu colección de momentos</span><span id="progressText">24 de 24 abiertos</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 100%;"></div></div>
+    </div>
+  </header>
+
+  <main class="house-card">
+    <div class="roof"></div>
+    <div class="window-grid" id="windows" aria-label="Calendario de 24 días"><button class="window opened" type="button" aria-label="Abrir día 1"><span class="num">01</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 2"><span class="num">02</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 3"><span class="num">03</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 4"><span class="num">04</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 5"><span class="num">05</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 6"><span class="num">06</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 7"><span class="num">07</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 8"><span class="num">08</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 9"><span class="num">09</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 10"><span class="num">10</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 11"><span class="num">11</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 12"><span class="num">12</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 13"><span class="num">13</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 14"><span class="num">14</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 15"><span class="num">15</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 16"><span class="num">16</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 17"><span class="num">17</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 18"><span class="num">18</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 19"><span class="num">19</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 20"><span class="num">20</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 21"><span class="num">21</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 22"><span class="num">22</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 23"><span class="num">23</span><span class="symbol">♥</span><span class="hint">Abierto</span></button><button class="window opened" type="button" aria-label="Abrir día 24"><span class="num">24</span><span class="symbol">♥</span><span class="hint">Abierto</span></button></div>
+    <div class="base"></div>
+    <p class="note">Las ventanas se abren en su fecha correspondiente. <strong>Cuando descubras un regalo, podrás volver a él cuando quieras.</strong></p>
+  </main>
+  <footer>HECHO CON <span>♥</span> · PARA EMILETE</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+  <div class="modal-card">
+    <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+    <div class="modal-date" id="giftDate">DÍA 24 · DICIEMBRE</div>
+    <div class="modal-icon" id="giftIcon">⭐</div>
+    <h3 id="giftTitle">Feliz Navidad</h3>
+    <div class="modal-body" id="giftBody">Llegamos al último día. Ojalá este calendario te haya sacado sonrisas y te haya recordado cuánto cariño hay detrás de cada detalle. Feliz Navidad amorcito. Espero que hoy tengas una tarde agradable y que disfrutes mucho con tu familia. Esta navidad no pude pasarla contigo, pero estoy segura que la siguiente si. ❤️</div>
+    <div class="modal-extra" id="giftExtra">El mejor regalo es seguir creando recuerdos juntos.</div>
+    <div class="media-preview" id="mediaPreview"></div>
+    <section class="creator-editor" id="creatorEditor">
+      <strong>✎ Editar esta ventana</strong>
+      <label for="editIcon">Emoji / símbolo</label><input id="editIcon" maxlength="8">
+      <label for="editTitle">Título</label><input id="editTitle" maxlength="100">
+      <label for="editBody">Mensaje</label><textarea id="editBody"></textarea>
+      <label for="editExtra">Texto adicional</label><textarea id="editExtra"></textarea>
+      <label for="editPhoto">Enlace de fotografía (opcional)</label><input id="editPhoto" type="url" placeholder="https://...">
+      <label for="editMusic">Enlace de música (opcional; MP3 o enlace directo)</label><input id="editMusic" type="url" placeholder="https://...">
+      <label for="editPhotoFile">O subir una fotografía</label><input id="editPhotoFile" type="file" accept="image/*">
+      <label for="editMusicFile">O subir un audio</label><input id="editMusicFile" type="file" accept="audio/*">
+      <button class="save-edit" id="saveGift" type="button">Guardar cambios en este navegador</button>
+      <button class="publish-edit" id="publishSite" type="button">Preparar versión para GitHub</button>
+      <div class="creator-help">Guardar cambios conserva tus ediciones en este navegador. “Preparar versión para GitHub” descarga un nuevo <b>index.html</b> con tus 24 regalos y sus fotos/audios incorporados. Después tendrás que subir ese archivo a GitHub para que Emilio vea los cambios.</div>
+      <div class="creator-status" id="creatorStatus"></div>
+    </section>
+    <button class="modal-action" id="doneButton">Cerrar ventana</button>
+  </div>
+</div>
+
+<script>
+
+/* Sonido de puerta y música de fondo, ambos ocultos */
+const entryCover = document.getElementById('entryCover');
+const entryDoor = document.getElementById('entryDoor');
+const doorSound = document.getElementById('doorSound');
+const calendarMusic = document.getElementById('calendarMusic');
+let doorKnocked = false;
+let doorOpened = false;
+calendarMusic.loop = true;
+calendarMusic.volume = 0.16;
+entryDoor.addEventListener('click',()=>{
+  if(doorOpened)return;
+  if(!doorKnocked){
+    doorKnocked=true;
+    try{doorSound.currentTime=0;doorSound.volume=0.9;doorSound.play().catch(()=>{});}catch(e){}
+    return;
+  }
+  doorOpened=true;
+  entryCover.classList.add('opening');
+  document.getElementById('goldenReveal').classList.add('show');
+  try{calendarMusic.currentTime=0;calendarMusic.play().catch(()=>{});}catch(e){}
+  setTimeout(()=>{
+    entryCover.style.display='none';
+    document.getElementById('calendarContent').classList.add('entered');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },1450);
+});
+/* Al publicar, el botón reemplaza null por los 24 regalos editados. */
+const PUBLISHED_GIFTS = [{"icon":"💌","title":"El principio","body":"Hola Emilio, he hecho este calendario para ti, quiero que despiertes cada dia muerto de curiosidad por saber que te espera detras de cada ventana. Puede que tenga muchas fallas ya que no se nada de programacion jeje, pero se que como buen ing que eres moriras por saber como funciona, que sepas que en cada ventana hay una pizca de lo que siento por ti \u003c3. ","extra":"Espero que lo disfrutes tanto como disfrute hacerlo."},{"icon":"📸","title":"Un recuerdo nuestro","body":"Nuestra primera foto. Me acuerdo que ese día estábamos en el soriana porque queríamos perder tiempo porque íbamos a ver la de ´´obsesión´´ en el cine. Recuerdo que hicimos tantas cosas juntos que ni nos acordábamos de la pelicula. Fue de las primeras veces que te agarre la mano. En esa foto me dijiste ´´ ALV tengo bien negro los codos´´\n","extra":"","photo":"assets/media_3.jpg","music":""},{"icon":"🎵","title":"Nuestra primera canción","body":"Hay canciones que se sienten como un recuerdo. Esta es una de ellas.","extra":"https://open.spotify.com/intl-es/track/5BaWu0bYT7XPaIYyXJOZvJ?si=6fcf184037e24e81","photo":"assets/media_4.jpg","music":""},{"icon":"🎟️","title":"Vale por una cita","body":"Este vale se puede canjear por una cita planeada con mucho cariño. Tú eliges el día y yo pongo la sorpresa.","extra":"https://forms.gle/7wdq2j1VWVR1mFbE7","photo":"assets/media_5.png","music":""},{"icon":"✨","title":"Cinco cosas que me gusta de ti","body":"1. TUS OJOS.\n2. La forma en la que me explicas cosas pequeñas y obvias. \n3. Lo rápido que reaccionas cuando algo me pasa\n4. Tus abrazos cálidos.\n5. Tu manera de hacerme sentir bien, después de un problema.","extra":"EXTRA:  Tu sonrisa","photo":"","music":""},{"icon":"🧩","title":"Mini reto","body":"Dime tres recuerdos nuestros que te hagan sonreír.\nDespués yo te diré los míos.","extra":"https://andy-mono.github.io/Nuestra-Navidad/recuerdos.html\n\nMandame captura de tus recuerdos !!","photo":"","music":""},{"icon":"🎬","title":"Una tarde de pelicula","body":"Hoy toca elegir una película, comprar algo rico y disfrutar una tarde tranquila juntos.","extra":"Tu eliges la pelicula y yo te acompaño\n\n\n\n(En caso de que no nos veamos hoy, guárdalo para despues.)","photo":"","music":""},{"icon":"💌","title":"Una carta de amor","body":"Emilio querido. Me he dado cuenta que eres el hombre el cual siempre soñé, y no el típico príncipe de las peliculas que veía de niña, tu eres mucho mas que eso. solo eres amoroso y cariñoso, eres respetuoso y me encanta que siempre te des tu lugar y nunca que te dejas. Me encanta lo valiente que eres para enfrentar las cosas. Llegaste inesperadamente y fuiste lo mejor de mi vida. Eres lo equivalente de haber tenido borax de chiquita. Nunca cambies tu hermosa forma de ser.","extra":"Te amo, hoy, mañana y siempre... Emilete bello ❤️","photo":"","music":""},{"icon":"☕","title":"Un desayuno especial","body":"Te debo un desayuno preparado con amor. Sé hacer huevo, cereal, sándwich y hot cakes.","extra":"Canjeable cualquier mañana de diciembre.","photo":"","music":""},{"icon":"🎧","title":"Un audio para ti","body":"","extra":"","photo":"","music":"assets/media_6.ogg"},{"icon":"📷","title":"Mi foto favorita juntos","body":"","extra":"","photo":"assets/media_7.jpg","music":""},{"icon":"🎮","title":"Tú eliges el plan","body":"Hoy tú mandas: juego (cualquiera), paseo, película o quedarnos descansando. Lo importante es pasar tiempo juntos. \u003c3","extra":"canjeable cualquier día de lo que resta el calendario.","photo":"","music":""},{"icon":"💭","title":"Lo que recuerdo","body":"A veces me acuerdo de momentos pequeños contigo y sonrío sin darme cuenta y me entra sentimiento. Me muero por vivir toda una vida contigo, no se que nos espera del futuro, pero espero que estemos juntos amándonos inmensamente.","extra":"Quiero crear trillones de recuerdos mas.","photo":"","music":""},{"icon":"✉️","title":"Un momento para volver","body":"Si pudiera volver a un momento contigo, elegiría....","extra":"Cuando viví 2 semanas contigo. Verte todos los días, estar acostados juntos, dormir sin miedo a una despedida. Las mejores 2 semanas de mi vida.","photo":"assets/media_8.jpg","music":""},{"icon":"📝","title":"Nuestra lista","body":"Hagamos una lista de diez cosas que queremos hacer juntos el próximo año. Yo pongo 5 y tu otros 5.","extra":"https://andy-mono.github.io/Nuestra-Navidad/lista.html\n\n\n\nHOY VEMOS DOOMSDAY !!\n","photo":"","music":""},{"icon":"💗","title":"Razones por las que te amo","body":"Porque me haces sentir muy amada, porque soy muy feliz contigo, porque me haces reír mucho, porque me entiendes, porque me apoyas, porque juegas roblox conmigo y porque estoy segura que en esta y mil vidas te elegiría.","extra":"Te amo por todo.","photo":"","music":""},{"icon":"🎫","title":"Vales de regalo","body":"Solo puedes canjearlos una vez.","extra":"Piensa bien cuando usarlos !!","photo":"assets/media_9.png","music":""},{"icon":"🌙","title":"Una noche para nosotros","body":"Una noche fuera de lo común. Platiquemos nuestras cosas mas profundas y nostálgicas, no importa si son tristes o felices. Un momento sin presión y tiempo. Solo nosotros.","extra":"Aparta un ratito para nosotros.","photo":"","music":""},{"icon":"💋","title":"RETO","body":"Te reto a que me des el beso mas apasionado posible o si no, haz 100 sentadillas.","extra":"Yo te recomiendo el beso.","photo":"","music":""},{"icon":"🎤","title":"Canción que me recuerda a ti","body":"Una canción que en cuanto la escucho pienso en ti, es esta.","extra":"https://open.spotify.com/intl-es/track/6SKwQghsR8AISlxhcwyA9R?si=75a22eaedb7944ea","photo":"","music":""},{"icon":"🎄","title":"Un deseo navideño","body":"Faltan 4 días para navidad y solo me queda decir que deseo que te la pases bien, que tengas un buen outfit y que comas rico. Esta navidad deseo que este amor que tenemos juntos jamás desaparezca si no, se multiplique.","extra":"Deseo que nunca nos falten motivos para sonreír.","photo":"","music":""},{"icon":"💓","title":"4 meses !!!","body":"Hola amorcito. Hoy cumplimos 4 meses. No puedo creer lo rápido que avanza esta relación, me siento muy feliz de que tu seas mi novio. Espero y no te hartes de mi nunca jeje, porque quiero ser tu esposa.","extra":"FELICES 4 MESES EMILETE !!","photo":"","music":""},{"icon":"🫰","title":"Gracias por....","body":"Ya solo queda un día mas :( Muchas gracias por darte el tiempo de abrir cada ventana, disfrute mucho esta experiencia contigo, espero que te haya gustado igual que a mi. Gracias por ser un novio increíble, gracias por demostrarme cada día la razón por la que estoy contigo. ","extra":"Gracias por formar parte de mi vida.","photo":"","music":""},{"icon":"⭐","title":"Feliz Navidad","body":"Llegamos al último día. Ojalá este calendario te haya sacado sonrisas y te haya recordado cuánto cariño hay detrás de cada detalle. Feliz Navidad amorcito. Espero que hoy tengas una tarde agradable y que disfrutes mucho con tu familia. Esta navidad no pude pasarla contigo, pero estoy segura que la siguiente si. ❤️","extra":"El mejor regalo es seguir creando recuerdos juntos.","photo":"","music":""}];
+/* Puedes cambiar los títulos y mensajes de estos 24 regalos cuando quieras. */
+const gifts = [
+ {icon:"💌",title:"El principio",body:"Hola Emilio, he hecho este calendario para ti, quiero que despiertes cada dia muerto de curiosidad por saber que te espera detras de cada ventana. Puede que tenga muchas fallas ya que no se nada de programacion jeje, pero se que como buen ing que eres moriras por saber como funciona, que sepas que en cada ventana hay una pizca de lo que siento por ti <3. ",extra:"Espero que lo disfrutes tanto como disfrute hacerlo."},
+ {icon:"📸",title:"Un recuerdo nuestro",body:"Aquí irá una foto de uno de nuestros momentos favoritos. Cada vez que la veas, recuerda lo bonito que fue vivirlo juntos.",extra:"Reemplaza este texto por tu foto favorita."},
+ {icon:"🎵",title:"Nuestra canción",body:"Hay canciones que se sienten como un recuerdo. Esta es una de ellas.",extra:"Pega aquí el enlace de nuestra canción."},
+ {icon:"🎟️",title:"Vale por una cita",body:"Este vale se puede canjear por una cita planeada con mucho cariño. Tú eliges el día y yo pongo la sorpresa.",extra:"Válido para una cita juntos."},
+ {icon:"✨",title:"Cinco cosas que amo",body:"1. Tu forma de hacerme reír.\n2. Cómo me miras.\n3. Tu manera de abrazarme.\n4. Los pequeños detalles que tienes.\n5. Lo bien que se siente estar contigo.",extra:"Y podría seguir escribiendo…"},
+ {icon:"🎬",title:"Una noche de película",body:"Hoy toca elegir una película, preparar algo rico y disfrutar una noche tranquila juntos.",extra:"Tú eliges la película."},
+ {icon:"🧩",title:"Nuestro mini reto",body:"Dime tres recuerdos nuestros que te hagan sonreír. Después yo te diré los míos.",extra:"Reto: no repetir ningún recuerdo."},
+ {icon:"🌹",title:"Un cumplido sincero",body:"Me encanta la persona que eres y la forma en que haces que los días normales tengan algo especial.",extra:"Nunca olvides lo mucho que vales."},
+ {icon:"☕",title:"Un desayuno especial",body:"Te debo un desayuno preparado con cariño. Algo rico, sin prisas y con buena compañía.",extra:"Canjeable cualquier mañana."},
+ {icon:"🎧",title:"Un audio para ti",body:"Aquí puedes añadir una nota de voz diciéndole algo bonito o contándole un recuerdo.",extra:"Añade el enlace de tu audio."},
+ {icon:"🗺️",title:"Una aventura pendiente",body:"Elige un lugar al que todavía no hayamos ido. Quiero que hagamos un recuerdo nuevo ahí.",extra:"Una salida por planear."},
+ {icon:"🍪",title:"Algo dulce",body:"Hoy te toca un antojo. Elige tu postre favorito y lo compartimos.",extra:"Porque los días dulces se disfrutan más juntos."},
+ {icon:"💭",title:"Lo que recuerdo",body:"A veces me acuerdo de momentos pequeños contigo y sonrío sin darme cuenta. Esos detalles también hacen grande lo nuestro.",extra:"Un pensamiento que quería compartir."},
+ {icon:"🎮",title:"Tú eliges el plan",body:"Hoy tú mandas: juego, paseo, película o quedarnos descansando. Lo importante es compartir el rato.",extra:"Tu elección es la sorpresa."},
+ {icon:"📷",title:"Una foto especial",body:"Este espacio es para otra foto que te guste mucho de nosotros.",extra:"Reemplaza este texto por una imagen o su enlace."},
+ {icon:"💗",title:"Una razón más",body:"Me gusta poder ser yo contigo. Me gusta compartir mis días y descubrir nuevas cosas a tu lado.",extra:"Gracias por estar aquí."},
+ {icon:"🎁",title:"Un regalo sorpresa",body:"Hoy hay una sorpresa preparada para ti. Puedes escribir aquí una pista o contarle dónde encontrarla.",extra:"Añade los detalles de tu sorpresa."},
+ {icon:"🌙",title:"Una noche para nosotros",body:"Una noche sin apuros, con nuestras conversaciones, risas y todo el tiempo del mundo.",extra:"Aparta un ratito para nosotros."},
+ {icon:"📝",title:"Nuestra lista",body:"Hagamos una lista de diez cosas que queremos hacer juntos el próximo año. ¡Que no falten planes!",extra:"Guarden la lista para cumplirla."},
+ {icon:"🫶",title:"Gracias por…",body:"Gracias por los momentos bonitos, por las risas inesperadas y por todas esas pequeñas cosas que quizá parecen simples, pero significan mucho para mí.",extra:"Hoy quería darte las gracias."},
+ {icon:"🎄",title:"Un deseo navideño",body:"Deseo que esta Navidad esté llena de tranquilidad, alegría y momentos que podamos recordar con cariño.",extra:"Que nunca nos falten motivos para sonreír."},
+ {icon:"🎤",title:"Una canción dedicada",body:"Hoy quiero dedicarte una canción. Escúchala pensando en nosotros.",extra:"Pega aquí el enlace de la canción."},
+ {icon:"❤️",title:"Mi parte favorita",body:"Mi parte favorita no es un solo día ni un solo plan: es poder compartir momentos contigo y seguir creando recuerdos.",extra:"Gracias por formar parte de mi vida."},
+ {icon:"⭐",title:"Feliz Navidad",body:"Llegamos al último día. Ojalá este calendario te haya sacado sonrisas y te haya recordado cuánto cariño hay detrás de cada detalle. Feliz Navidad. ❤️",extra:"El mejor regalo es seguir creando recuerdos."}
+];
+if (Array.isArray(PUBLISHED_GIFTS) && PUBLISHED_GIFTS.length === 24) {
+  PUBLISHED_GIFTS.forEach((gift, i) => Object.assign(gifts[i], gift));
+}
+const windows = document.getElementById('windows');
+const modal = document.getElementById('modal');
+const openedKey = 'nuestra-navidad-opened-v1';
+const giftsKey = 'nuestra-navidad-gifts-v2';
+const creatorKey = 'nuestra-navidad-creator-v1';
+// CAMBIA esta contraseña por una propia antes de compartir el calendario.
+const CREATOR_PASSWORD = 'CAMBIA-ESTA-CLAVE';
+let opened = JSON.parse(localStorage.getItem(openedKey) || '[]');
+let savedGifts = JSON.parse(localStorage.getItem(giftsKey) || 'null');
+if (Array.isArray(savedGifts) && savedGifts.length === 24) {
+  savedGifts.forEach((gift, i) => Object.assign(gifts[i], gift));
+}
+let creatorMode = false;
+let activeDay = null;
+
+function isUnlocked(day){
+  const now = new Date();
+  const start = new Date(2026, 11, day, 0, 0, 0);
+  return creatorMode || now >= start;
+}
+function updateProgress(){
+  const count = opened.length;
+  document.getElementById('progressText').textContent = `${count} de 24 abiertos`;
+  document.getElementById('progressFill').style.width = `${count/24*100}%`;
+}
+function showMedia(gift){
+  const preview = document.getElementById('mediaPreview');
+  preview.innerHTML = '';
+  if (gift.photo) {
+    const img = document.createElement('img');
+    img.src = gift.photo; img.alt = 'Fotografía de este recuerdo';
+    preview.appendChild(img);
+  }
+  if (gift.music) {
+    const audio = document.createElement('audio');
+    audio.controls = true; audio.preload = 'none'; audio.src = gift.music;
+    preview.appendChild(audio);
+  }
+}
+function fillEditor(gift){
+  document.getElementById('editIcon').value = gift.icon || '';
+  document.getElementById('editTitle').value = gift.title || '';
+  document.getElementById('editBody').value = gift.body || '';
+  document.getElementById('editExtra').value = gift.extra || '';
+  document.getElementById('editPhoto').value = gift.photo && gift.photo.startsWith('http') ? gift.photo : '';
+  document.getElementById('editMusic').value = gift.music && gift.music.startsWith('http') ? gift.music : '';
+  document.getElementById('editPhotoFile').value = '';
+  document.getElementById('editMusicFile').value = '';
+  document.getElementById('creatorStatus').textContent = '';
+}
+function showGift(day){
+  const gift = gifts[day-1];
+  activeDay = day;
+  document.getElementById('giftDate').textContent = `DÍA ${String(day).padStart(2,'0')} · DICIEMBRE`;
+  document.getElementById('giftIcon').textContent = gift.icon;
+  document.getElementById('giftTitle').textContent = gift.title;
+  document.getElementById('giftBody').textContent = gift.body;
+  document.getElementById('giftExtra').textContent = gift.extra || '';
+  showMedia(gift);
+  document.getElementById('creatorEditor').classList.toggle('show', creatorMode);
+  if (creatorMode) fillEditor(gift);
+  modal.classList.add('show');
+  if(!opened.includes(day)){
+    opened.push(day);
+    localStorage.setItem(openedKey,JSON.stringify(opened));
+    updateProgress();
+    renderWindows();
+  }
+}
+function renderWindows(){
+  windows.innerHTML='';
+  const displayOrder = [7,15,1,22,4,11,2,18,9,24,6,13,3,20,12,5,17,8,23,10,16,21,14,19];
+  for(const day of displayOrder){
+    const unlocked=isUnlocked(day), wasOpened=opened.includes(day);
+    const button=document.createElement('button');
+    button.className='window day-'+day+(!unlocked?' locked':wasOpened?' opened':'');
+    button.type='button';
+    button.setAttribute('aria-label',unlocked?`Abrir día ${day}`:`Día ${day}, todavía cerrado`);
+    button.innerHTML = `<span class="num">${String(day).padStart(2,'0')}</span>`;
+    button.addEventListener('click',()=>{
+      // Quita cualquier aviso anterior para que solo aparezca junto a la ventana tocada.
+      document.querySelectorAll('.locked-tooltip').forEach(tip=>tip.remove());
+      document.querySelectorAll('.window.notice-active').forEach(item=>item.classList.remove('notice-active'));
+      if(!isUnlocked(day)){
+        const tip=document.createElement('span');
+        tip.className='locked-tooltip';
+        tip.setAttribute('role','status');
+        tip.textContent=`Se abre el ${day} de diciembre`;
+        button.appendChild(tip);
+        button.classList.add('notice-active');
+        tip.addEventListener('animationend',()=>{
+          tip.remove();
+          button.classList.remove('notice-active');
+        },{once:true});
+        return;
+      }
+      showGift(day);
+    });
+    windows.appendChild(button);
+  }
+}
+function readFileAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById('creatorButton').addEventListener('click',()=>{
+  if (creatorMode) {
+    creatorMode = false;
+    sessionStorage.removeItem(creatorKey);
+    document.getElementById('creatorButton').textContent = '🌲';
+    document.getElementById('creatorEditor').classList.remove('show');
+    renderWindows();
+    return;
+  }
+  const password = prompt('Introduce tu contraseña de creadora:');
+  if (password === null) return;
+  if (password === CREATOR_PASSWORD) {
+    creatorMode = true;
+    sessionStorage.setItem(creatorKey,'yes');
+    document.getElementById('creatorButton').textContent = '🌲';
+    renderWindows();
+    alert('¡Modo creadora activado! Todas las ventanas están desbloqueadas.');
+  } else {
+    alert('Contraseña incorrecta.');
+  }
+});
+document.getElementById('saveGift').addEventListener('click', async ()=>{
+  if (!creatorMode || activeDay === null) return;
+  const gift = gifts[activeDay-1];
+  gift.icon = document.getElementById('editIcon').value.trim() || '❤️';
+  gift.title = document.getElementById('editTitle').value.trim() || `Día ${activeDay}`;
+  gift.body = document.getElementById('editBody').value;
+  gift.extra = document.getElementById('editExtra').value;
+  gift.photo = document.getElementById('editPhoto').value.trim();
+  gift.music = document.getElementById('editMusic').value.trim();
+  const photoFile = document.getElementById('editPhotoFile').files[0];
+  const musicFile = document.getElementById('editMusicFile').files[0];
+  try {
+    if (photoFile) {
+      if (photoFile.size > 2 * 1024 * 1024) throw new Error('La fotografía debe pesar menos de 2 MB.');
+      gift.photo = await readFileAsDataURL(photoFile);
+    }
+    if (musicFile) {
+      if (musicFile.size > 3 * 1024 * 1024) throw new Error('El audio debe pesar menos de 3 MB; también puedes pegar un enlace.');
+      gift.music = await readFileAsDataURL(musicFile);
+    }
+    localStorage.setItem(giftsKey, JSON.stringify(gifts));
+    document.getElementById('giftIcon').textContent = gift.icon;
+    document.getElementById('giftTitle').textContent = gift.title;
+    document.getElementById('giftBody').textContent = gift.body;
+    document.getElementById('giftExtra').textContent = gift.extra || '';
+    showMedia(gift);
+    document.getElementById('creatorStatus').textContent = '✓ Cambios guardados en este navegador.';
+    renderWindows();
+  } catch (error) {
+    document.getElementById('creatorStatus').textContent = error.message || 'No se pudieron guardar los archivos. Prueba con enlaces.';
+  }
+});
+document.getElementById('publishSite').addEventListener('click', ()=>{
+  if (!creatorMode) return;
+  try {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('#modal')?.classList.remove('show');
+    clone.querySelector('#creatorEditor')?.classList.remove('show');
+    const scriptElement = clone.querySelector('script');
+    const scriptText = scriptElement?.textContent || '';
+    if (!scriptText.includes('const PUBLISHED_GIFTS = null;')) {
+      throw new Error('No se encontró el marcador de publicación. Usa el index.html actualizado.');
+    }
+    const embedded = JSON.stringify(gifts).replace(/</g, '\\u003c');
+    const updatedScript = scriptText.replace(
+      'const PUBLISHED_GIFTS = null;',
+      'const PUBLISHED_GIFTS = ' + embedded + ';'
+    ).replace(
+      "let creatorMode = sessionStorage.getItem(creatorKey) === 'yes';",
+      "let creatorMode = false;"
+    );
+    scriptElement.textContent = updatedScript;
+    const output = '<!DOCTYPE html>\\n' + clone.outerHTML;
+    const blob = new Blob([output], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'index.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    document.getElementById('creatorStatus').textContent =
+      '✓ Se descargó un index.html actualizado. Súbelo a GitHub para publicar los cambios.';
+  } catch (error) {
+    document.getElementById('creatorStatus').textContent = error.message || 'No se pudo preparar el archivo.';
+  }
+});
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+document.getElementById('doneButton').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+if (creatorMode) document.getElementById('creatorButton').textContent = '🌲';
+renderWindows();updateProgress();
+</script>
+
+
+</body></html>
